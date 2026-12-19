@@ -1,111 +1,98 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#343A38">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#343A38">
 <title>HALMA</title>
 <style>
-:root{--sage:#A6B5A1;--mineral:#718477;--graphite:#343A38;--ivory:#F5F2EC;--mist:#E4EAE4;--white:#fff}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:var(--ivory);color:var(--graphite)}
-header{padding:22px 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #343A3815}
-.logo{font-family:Georgia,serif;font-size:39px;letter-spacing:3px;font-weight:normal}
-.signature{font-family:Georgia,serif;font-style:italic;font-size:14px;margin-left:9px;color:var(--mineral)}
-nav{display:flex;gap:24px}nav a{text-decoration:none;color:var(--graphite);font-size:13px}
-.hero{min-height:490px;padding:85px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 20%,#A6B5A180,transparent 40%),radial-gradient(ellipse at 15% 90%,#71847740,transparent 45%),linear-gradient(125deg,#F5F2EC,#E4EAE4)}
-.hero:after{content:"";position:absolute;width:440px;height:440px;right:-100px;bottom:-210px;border-radius:50%;border:1px solid #71847745;box-shadow:0 0 0 35px #7184770c,0 0 0 75px #7184770a}
-.hero-content{max-width:620px;position:relative;z-index:1}
-.eyebrow{text-transform:uppercase;letter-spacing:4px;font-size:10px;color:var(--mineral);margin-bottom:22px}
-h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,66px);font-weight:normal;line-height:1.12;margin-bottom:20px}
-.hero p{font-size:16px;line-height:1.8;max-width:480px;color:#606A64}
-.button{display:inline-block;margin-top:28px;padding:14px 25px;background:var(--graphite);color:white;border:0;border-radius:30px;text-decoration:none;cursor:pointer;font-size:13px}
-section{padding:75px 8%}.section-title{font-family:Georgia,serif;font-size:34px;font-weight:normal;margin-bottom:12px}
-.section-subtitle{color:#778079;font-size:14px;line-height:1.7;margin-bottom:30px}
-.daily{background:radial-gradient(ellipse at 90% 0%,#A6B5A155,transparent 45%),linear-gradient(135deg,#E4EAE4,#F5F2EC);border-radius:22px;padding:42px;max-width:850px}
-.daily-label{color:var(--mineral);font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
-.daily blockquote{font-family:Georgia,serif;font-size:clamp(23px,3vw,34px);line-height:1.5;margin-bottom:22px}
-.daily p{font-size:14px;color:#68736C;line-height:1.8}
-.disciplines{background:#fff}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
-.card{background:var(--ivory);padding:27px 23px;border-radius:15px;min-height:145px;border:1px solid #71847720;transition:transform .25s,background .25s}
-.card:hover{transform:translateY(-4px);background:var(--mist)}.card h3{font-family:Georgia,serif;font-size:21px;font-weight:normal;margin-bottom:10px}
-.card p{font-size:12px;color:#778079;line-height:1.7}
-.consult{background:radial-gradient(ellipse at 80% 30%,#71847780,transparent 50%),var(--graphite);color:white;text-align:center}
-.consult p{max-width:520px;margin:15px auto;color:#D1D9D1;line-height:1.8;font-size:14px}
-.consult .button{background:var(--sage);color:var(--graphite)}
-footer{text-align:center;padding:30px;font-size:11px;color:#879087;background:var(--ivory)}
-.tarot-section{background:var(--ivory)}
-.tarot-panel{max-width:980px;margin:28px auto 0;padding:30px;background:linear-gradient(135deg,#E4EAE4,#F5F2EC);border:1px solid #71847735;border-radius:20px}
-.tarot-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}
-.tarot-controls select{padding:13px 16px;border:1px solid #A6B5A1;border-radius:24px;background:white;color:var(--graphite);font-size:14px;max-width:100%}
-.tarot-controls .button{margin:0}.tarot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.tarot-card{min-height:175px;padding:18px 12px;border-radius:14px;background:#fff;border:1px solid #A6B5A1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 5px 18px #343A3810}
-.tarot-card .number{font-size:10px;letter-spacing:1px;color:var(--mineral);text-transform:uppercase}
-.tarot-card .symbol{font-family:Georgia,serif;font-size:35px;color:var(--mineral)}
-.tarot-card strong{font-family:Georgia,serif;font-size:17px;font-weight:normal}
-.tarot-card small{color:#778079;font-size:11px}.tarot-card.reversed{background:#eef0eb}
-.tarot-card.reversed .symbol{transform:rotate(180deg)}
-.tarot-note{margin-top:18px;font-size:13px;line-height:1.7;color:#68736C}
-.celtic-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
-.celtic-grid .tarot-card{min-height:155px}
-@media(max-width:650px){header{padding:18px 5%}.logo{font-size:31px}nav{gap:12px}nav a{font-size:11px}.hero{padding:75px 7%;min-height:430px}section{padding:55px 7%}.daily{padding:28px}.tarot-panel{padding:20px 14px}.tarot-grid{gap:8px}.tarot-card{min-height:145px;padding:12px 6px}.tarot-card strong{font-size:14px}.celtic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-</head>
-<body>
-<header><div><span class="logo">HALMA</span><span class="signature">Wal</span></div>
-<nav><a href="#inicio">Inicio</a><a href="#explorar">Explorar</a><a href="#tarot">Tarot</a><a href="#consultas">Consultas</a></nav></header>
-<main>
-<div class="hero" id="inicio"><div class="hero-content"><div class="eyebrow">Un espacio para vos</div>
-<h1>Hay momentos en los que necesitamos volver a encontrarnos.</h1>
-<p>Un lugar para explorar, descubrir y comprender distintos aspectos de tu camino personal. Tomate un momento. Este espacio es tuyo.</p>
-<a class="button" href="#explorar">Conocé HALMA</a></div></div>
-<section><div class="daily"><div class="daily-label">Una pausa para vos · Hoy</div>
-<blockquote>“A veces, detenerte es la mejor manera de descubrir hacia dónde querés ir.”</blockquote>
-<p>No necesitás tener todas las respuestas. Hay procesos que necesitan tiempo, silencio y la posibilidad de mirarte de otra manera.</p></div></section>
-<section class="disciplines" id="explorar"><h2 class="section-title">Explorá tu mundo interior</h2>
-<p class="section-subtitle">Diferentes caminos para conocerte y descubrir nuevas perspectivas.</p>
-<div class="cards">
-<div class="card"><h3>Astrología</h3><p>Descubrí tu carta natal y explorá tu mapa personal.</p></div>
-<div class="card"><h3>Tarot</h3><p>Lecturas para reflexionar sobre tus preguntas y procesos.</p></div>
-<div class="card"><h3>Numerología</h3><p>El lenguaje simbólico de los números en tu camino.</p></div>
-<div class="card"><h3>Cábala</h3><p>Un acercamiento al conocimiento y al desarrollo del alma.</p></div>
-<div class="card"><h3>Bienestar espiritual</h3><p>Reflexiones y recursos para conectar con vos mismo.</p></div>
-<div class="card"><h3>Aprendé</h3><p>Conocimientos, lecturas y contenidos para explorar.</p></div>
-</div></section>
-<section class="tarot-section" id="tarot"><h2 class="section-title">Tarot</h2>
-<p class="section-subtitle">Elegí tu método y prepará una tirada para explorar tu pregunta.</p>
-<div class="tarot-panel"><p>Podés realizar una tirada de nueve cartas o la Cruz Celta tradicional. Las cartas se seleccionan al azar, sin repetirse dentro de la misma tirada.</p>
-<div class="tarot-controls"><select id="tarotMethod" aria-label="Método de tirada">
-<option value="nine">Nueve cartas · Pasado, presente y futuro</option><option value="celtic">Cruz Celta · Diez posiciones</option></select>
-<button class="button" type="button" id="drawTarot">Realizar tirada</button><button class="button" type="button" id="clearTarot" style="background:var(--mineral)">Limpiar</button></div>
-<div id="tarotResult" aria-live="polite"></div>
-<p class="tarot-note">La tirada presenta las cartas y sus posiciones. La interpretación de cada carta y su integración se realiza respetando el método elegido.</p>
-</div></section>
-<section class="consult" id="consultas"><h2 class="section-title">Un espacio para conversar</h2>
-<p>Si necesitás una lectura, un informe personalizado o simplemente querés contarme qué estás buscando, podés comunicarte conmigo.</p>
-<a class="button" href="#consultas">Consultá con Wal</a></section>
-</main><footer>HALMA · Wal</footer>
+:root{--sage:#A6B5A1;--mineral:#718477;--graphite:#343A38;--ivory:#F5F2EC;--mist:#E4EAE4}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Arial,sans-serif;background:var(--ivory);color:var(--graphite)}
+header{padding:22px 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #343A3815}.logo{font:normal 39px Georgia;letter-spacing:3px}.signature{font:italic 14px Georgia;margin-left:9px;color:var(--mineral)}nav{display:flex;gap:24px}nav a{text-decoration:none;color:var(--graphite);font-size:13px}
+.hero{min-height:490px;padding:85px 8%;display:flex;align-items:center;background:radial-gradient(ellipse at 85% 20%,#A6B5A180,transparent 40%),radial-gradient(ellipse at 15% 90%,#71847740,transparent 45%),linear-gradient(125deg,#F5F2EC,#E4EAE4)}.hero-content{max-width:620px}.eyebrow{text-transform:uppercase;letter-spacing:4px;font-size:10px;color:var(--mineral);margin-bottom:22px}h1{font:normal clamp(38px,6vw,66px)/1.12 Georgia;margin-bottom:20px}.hero p{font-size:16px;line-height:1.8;max-width:480px;color:#606A64}
+.button{display:inline-block;margin-top:28px;padding:14px 25px;background:var(--graphite);color:white;border:0;border-radius:30px;text-decoration:none;cursor:pointer;font-size:13px}section{padding:75px 8%}.section-title{font:normal 34px Georgia;margin-bottom:12px}.section-subtitle{color:#778079;font-size:14px;line-height:1.7;margin-bottom:30px}
+.daily{background:radial-gradient(ellipse at 90% 0%,#A6B5A155,transparent 45%),linear-gradient(135deg,#E4EAE4,#F5F2EC);border-radius:22px;padding:42px;max-width:850px}.daily-label{color:var(--mineral);font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}.daily blockquote{font:clamp(23px,3vw,34px)/1.5 Georgia;margin-bottom:22px}.daily p{font-size:14px;color:#68736C;line-height:1.8}
+.disciplines{background:#fff}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}.card{background:var(--ivory);padding:27px 23px;border-radius:15px;min-height:145px;border:1px solid #71847720}.card h3{font:normal 21px Georgia;margin-bottom:10px}.card p{font-size:12px;color:#778079;line-height:1.7}
+.tarot-section{background:var(--ivory)}.tarot-panel{max-width:1050px;margin:28px auto 0;padding:30px;background:linear-gradient(135deg,#E4EAE4,#F5F2EC);border:1px solid #71847735;border-radius:20px}.tarot-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}.tarot-controls select{padding:13px 16px;border:1px solid var(--sage);border-radius:24px;background:white;color:var(--graphite);font-size:14px;max-width:100%}.tarot-controls .button{margin:0}
+.tarot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.celtic-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.tarot-card{background:white;border:1px solid #A6B5A1;border-radius:13px;padding:12px 10px;text-align:center;box-shadow:0 5px 18px #343A3810;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.tarot-card .number{font-size:10px;letter-spacing:1px;color:var(--mineral);text-transform:uppercase;min-height:24px;display:flex;align-items:center}
+.tarot-card img{width:min(100%,155px);height:230px;object-fit:contain;border-radius:5px;background:#eee}.tarot-card.reversed img{transform:rotate(180deg)}
+.tarot-card strong{font:normal 16px Georgia}.tarot-card small{font-size:10px;color:var(--mineral);text-transform:uppercase;letter-spacing:1px}
+.tarot-card .meaning{font-size:12px;line-height:1.55;color:#59645d;text-align:left;padding:8px 5px 3px;border-top:1px solid #e4eae4;width:100%}
+.reading{margin-top:28px;padding:24px;background:#fff;border-radius:14px;border:1px solid #71847730}.reading h3{font:normal 23px Georgia;margin-bottom:12px}.reading h4{font:normal 17px Georgia;margin:16px 0 6px}.reading p{font-size:13px;line-height:1.75;color:#59645d;margin:7px 0}
+.tarot-note{margin-top:18px;font-size:12px;line-height:1.7;color:#68736C}.consult{background:radial-gradient(ellipse at 80% 30%,#71847780,transparent 50%),var(--graphite);color:white;text-align:center}.consult p{max-width:520px;margin:15px auto;color:#D1D9D1;line-height:1.8;font-size:14px}.consult .button{background:var(--sage);color:var(--graphite)}footer{text-align:center;padding:30px;font-size:11px;color:#879087}
+@media(max-width:700px){header{padding:18px 5%}.logo{font-size:31px}nav{gap:10px}nav a{font-size:11px}.hero{padding:70px 7%;min-height:420px}section{padding:55px 7%}.daily{padding:28px}.tarot-panel{padding:20px 13px}.tarot-grid{gap:7px}.tarot-card{padding:8px 5px}.tarot-card img{height:155px}.tarot-card strong{font-size:13px}.tarot-card .meaning{font-size:10px;padding:6px 2px}.celtic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div><span class="logo">HALMA</span><span class="signature">Wal</span></div><nav><a href="#inicio">Inicio</a><a href="#explorar">Explorar</a><a href="#tarot">Tarot</a><a href="#consultas">Consultas</a></nav></header>
+<main><div class="hero" id="inicio"><div class="hero-content"><div class="eyebrow">Un espacio para vos</div><h1>Hay momentos en los que necesitamos volver a encontrarnos.</h1><p>Un lugar para explorar, descubrir y comprender distintos aspectos de tu camino personal. Tomate un momento. Este espacio es tuyo.</p><a class="button" href="#explorar">Conocé HALMA</a></div></div>
+<section><div class="daily"><div class="daily-label">Una pausa para vos · Hoy</div><blockquote>“A veces, detenerte es la mejor manera de descubrir hacia dónde querés ir.”</blockquote><p>No necesitás tener todas las respuestas. Hay procesos que necesitan tiempo, silencio y la posibilidad de mirarte de otra manera.</p></div></section>
+<section class="disciplines" id="explorar"><h2 class="section-title">Explorá tu mundo interior</h2><p class="section-subtitle">Diferentes caminos para conocerte y descubrir nuevas perspectivas.</p><div class="cards">
+<div class="card"><h3>Astrología</h3><p>Descubrí tu carta natal y explorá tu mapa personal.</p></div><div class="card"><h3>Tarot</h3><p>Lecturas para reflexionar sobre tus preguntas y procesos.</p></div><div class="card"><h3>Numerología</h3><p>El lenguaje simbólico de los números en tu camino.</p></div><div class="card"><h3>Cábala</h3><p>Un acercamiento al conocimiento y al desarrollo del alma.</p></div><div class="card"><h3>Bienestar espiritual</h3><p>Reflexiones y recursos para conectar con vos mismo.</p></div><div class="card"><h3>Aprendé</h3><p>Conocimientos, lecturas y contenidos para explorar.</p></div></div></section>
+<section class="tarot-section" id="tarot"><h2 class="section-title">Tarot</h2><p class="section-subtitle">Elegí tu método. Cada tirada utiliza el mazo Rider-Waite-Smith completo, sin repetir cartas.</p>
+<div class="tarot-panel"><p>Las cartas aparecen con su ilustración clásica y una orientación al derecho o invertida. Debajo vas a encontrar una guía de significado y una lectura integrada según la disposición elegida.</p>
+<div class="tarot-controls"><select id="tarotMethod" aria-label="Método de tirada"><option value="nine">Nueve cartas · Pasado, presente y futuro</option><option value="celtic">Cruz Celta · Diez posiciones</option></select><button class="button" id="drawTarot" type="button">Realizar tirada</button><button class="button" id="clearTarot" type="button" style="background:var(--mineral)">Limpiar</button></div><div id="tarotResult" aria-live="polite"></div>
+<p class="tarot-note">Las interpretaciones son orientativas y simbólicas. La lectura cobra sentido al relacionar las cartas entre sí y con la pregunta que guía la tirada.</p></div></section>
+<section class="consult" id="consultas"><h2 class="section-title">Un espacio para conversar</h2><p>Si necesitás una lectura, un informe personalizado o simplemente querés contarme qué estás buscando, podés comunicarte conmigo.</p><a class="button" href="#consultas">Consultá con Wal</a></section></main><footer>HALMA · Wal</footer>
 <script>
-(function(){
-const deck=["El Loco","El Mago","La Sacerdotisa","La Emperatriz","El Emperador","El Hierofante","Los Enamorados","El Carro","La Fuerza","El Ermitaño","La Rueda de la Fortuna","La Justicia","El Colgado","La Muerte","La Templanza","El Diablo","La Torre","La Estrella","La Luna","El Sol","El Juicio","El Mundo",
-"As de Bastos","Dos de Bastos","Tres de Bastos","Cuatro de Bastos","Cinco de Bastos","Seis de Bastos","Siete de Bastos","Ocho de Bastos","Nueve de Bastos","Diez de Bastos","Sota de Bastos","Caballero de Bastos","Reina de Bastos","Rey de Bastos",
-"As de Copas","Dos de Copas","Tres de Copas","Cuatro de Copas","Cinco de Copas","Seis de Copas","Siete de Copas","Ocho de Copas","Nueve de Copas","Diez de Copas","Sota de Copas","Caballero de Copas","Reina de Copas","Rey de Copas",
-"As de Espadas","Dos de Espadas","Tres de Espadas","Cuatro de Espadas","Cinco de Espadas","Seis de Espadas","Siete de Espadas","Ocho de Espadas","Nueve de Espadas","Diez de Espadas","Sota de Espadas","Caballero de Espadas","Reina de Espadas","Rey de Espadas",
-"As de Oros","Dos de Oros","Tres de Oros","Cuatro de Oros","Cinco de Oros","Seis de Oros","Siete de Oros","Ocho de Oros","Nueve de Oros","Diez de Oros","Sota de Oros","Caballero de Oros","Reina de Oros","Rey de Oros"];
-const nine=["Pasado · 1","Pasado · 2","Pasado · 3","Presente · 1","Presente · 2","Presente · 3","Futuro · 1","Futuro · 2","Futuro · 3"];
-const celtic=["1 · Situación actual","2 · Desafío","3 · Base","4 · Pasado reciente","5 · Objetivo consciente","6 · Futuro próximo","7 · Tu posición","8 · Entorno","9 · Esperanzas y temores","10 · Resultado"];
-const suits={"Bastos":"♣","Copas":"♥","Espadas":"⚔","Oros":"◇"};
-function icon(card){for(const suit in suits){if(card.includes(suit))return suits[suit]}return "✧"}
+(()=>{
+const majors=[
+["El Loco","RWS Tarot 00 Fool.jpg","Un comienzo, libertad y confianza para dar un paso hacia lo desconocido.","Impulsividad o temor a empezar; conviene recuperar la espontaneidad sin perder cuidado."],
+["El Mago","RWS Tarot 01 Magician.jpg","Iniciativa, recursos y capacidad de convertir una idea en acción.","Dispersión, inseguridad o uso poco claro de los propios recursos."],
+["La Sacerdotisa","RWS Tarot 02 High Priestess.jpg","Intuición, silencio y conocimiento que todavía está madurando.","Desconexión de la intuición, secretos o información que no termina de revelarse."],
+["La Emperatriz","RWS Tarot 03 Empress.jpg","Creatividad, abundancia, cuidado y capacidad de hacer crecer algo.","Descuido propio, dependencia o dificultad para nutrir un proyecto o vínculo."],
+["El Emperador","RWS Tarot 04 Emperor.jpg","Orden, estructura, límites y responsabilidad para sostener lo construido.","Rigidez, control excesivo o falta de una estructura que dé seguridad."],
+["El Hierofante","RWS Tarot 05 Hierophant.jpg","Aprendizaje, valores compartidos, tradición y búsqueda de orientación.","Cuestionamiento de reglas heredadas o necesidad de encontrar una verdad propia."],
+["Los Enamorados","RWS Tarot 06 Lovers.jpg","Elección desde los valores, encuentro y coherencia entre deseo y decisión.","Indecisión, desencuentro o una elección que no refleja lo que verdaderamente se siente."],
+["El Carro","RWS Tarot 07 Chariot.jpg","Avance, determinación y dirección; tomar las riendas del propio camino.","Falta de rumbo, apuro o fuerzas internas que tiran en direcciones distintas."],
+["La Fuerza","RWS Tarot 08 Strength.jpg","Coraje sereno, paciencia y dominio de los impulsos sin violencia.","Agotamiento, inseguridad o reacción impulsiva ante algo que pide calma."],
+["El Ermitaño","RWS Tarot 09 Hermit.jpg","Introspección, prudencia y búsqueda de una respuesta propia.","Aislamiento, distancia emocional o dificultad para pedir compañía."],
+["La Rueda de la Fortuna","RWS Tarot 10 Wheel of Fortune.jpg","Cambio de ciclo, movimiento y circunstancias que empiezan a girar.","Resistencia al cambio o sensación de estar repitiendo un ciclo."],
+["La Justicia","RWS Tarot 11 Justice.jpg","Equilibrio, responsabilidad y decisiones que requieren honestidad.","Desbalance, autoengaño o consecuencias que todavía necesitan asumirse."],
+["El Colgado","RWS Tarot 12 Hanged Man.jpg","Pausa fértil, nueva perspectiva y disposición a soltar el control.","Estancamiento, sacrificio inútil o resistencia a mirar desde otro lugar."],
+["La Muerte","RWS Tarot 13 Death.jpg","Cierre profundo y transformación; algo termina para que otra etapa pueda nacer.","Apego a lo que terminó, transición demorada o temor a dejar atrás."],
+["La Templanza","RWS Tarot 14 Temperance.jpg","Integración, armonía y recuperación de un ritmo más saludable.","Excesos, impaciencia o dificultad para encontrar un punto medio."],
+["El Diablo","RWS Tarot 15 Devil.jpg","Deseos, ataduras y patrones que piden ser reconocidos sin juzgarse.","Recuperación de autonomía, toma de conciencia y posibilidad de romper una atadura."],
+["La Torre","RWS Tarot 16 Tower.jpg","Una estructura cae; la verdad irrumpe y obliga a revisar lo construido.","Resistencia a un cambio necesario o crisis que se prolonga por evitarla."],
+["La Estrella","RWS Tarot 17 Star.jpg","Esperanza, inspiración y confianza que vuelve después de un período difícil.","Desánimo, desconexión de la esperanza o dificultad para reconocer recursos."],
+["La Luna","RWS Tarot 18 Moon.jpg","Sensibilidad, mundo inconsciente y situaciones que aún no se ven con claridad.","Confusión que empieza a disiparse o temores que necesitan ser distinguidos de los hechos."],
+["El Sol","RWS Tarot 19 Sun.jpg","Claridad, vitalidad, alegría y posibilidad de mostrarse con autenticidad.","Alegría opacada, cansancio o dificultad para disfrutar lo que sí está presente."],
+["El Juicio","RWS Tarot 20 Judgement.jpg","Despertar, revisión del pasado y llamado a responder desde una nueva conciencia.","Autocrítica, postergación o dificultad para cerrar una etapa y escuchar el propio llamado."],
+["El Mundo","RWS Tarot 21 World.jpg","Integración, culminación y reconocimiento de un camino recorrido.","Cierre pendiente, sensación de incompletud o dificultad para dar el último paso."]
+];
+const ranks=["As","Dos","Tres","Cuatro","Cinco","Seis","Siete","Ocho","Nueve","Diez","Sota","Caballero","Reina","Rey"];
+const suits=[["Bastos","Wands","♣","impulso, deseo, creatividad y acción"],["Copas","Cups","♥","emociones, vínculos, sensibilidad e intuición"],["Espadas","Swords","⚔","ideas, decisiones, verdad y conflictos"],["Oros","Pents","◇","recursos, trabajo, cuerpo y estabilidad"]];
+const rankMean=[
+["inicio y potencial","planificación y elección de rumbo","expansión y primeros resultados","estabilidad y consolidación","tensión y aprendizaje ante un desafío","avance y reconocimiento","evaluación y paciencia","movimiento y desarrollo","madurez y resistencia","culminación y responsabilidad","curiosidad y primeras señales","acción decidida y movimiento","madurez receptiva y confianza","dominio, liderazgo y visión"]
+];
+const deck=majors.map((m,i)=>({name:m[0],file:m[1],upright:m[2],reversed:m[3],major:true}));
+suits.forEach(([es,en,sym,theme],si)=>ranks.forEach((rank,i)=>{
+ const num=String(i+1).padStart(2,"0");
+ const file=`${en==="Pents"?"Pents":en}${num}.jpg`;
+ const court=["Sota","Caballero","Reina","Rey"].includes(rank);
+ const u=court?({Sota:`Una energía nueva de ${theme}; curiosidad y disposición para aprender.`,Caballero:`Movimiento y compromiso con ${theme}; avanzar con constancia.`,Reina:`Madurez, percepción y cuidado en el terreno de ${theme}.`,Rey:`Dominio y responsabilidad en asuntos de ${theme}.`})[rank]:`En el terreno de ${theme}, esta carta habla de ${rankMean[0][i]}.`;
+ const r=court?`La energía de ${theme} puede expresarse con inmadurez, exceso o falta de dirección.`:`En el terreno de ${theme}, puede haber demora, bloqueo o dificultad para integrar ${rankMean[0][i]}.`;
+ deck.push({name:`${rank} de ${es}`,file,upright:u,reversed:r,major:false,suit:es,symbol:sym});
+}));
+const posNine=["Pasado · 1","Pasado · 2","Pasado · 3","Presente · 1","Presente · 2","Presente · 3","Futuro · 1","Futuro · 2","Futuro · 3"];
+const posCeltic=["1 · Situación actual","2 · Desafío","3 · Base","4 · Pasado reciente","5 · Objetivo consciente","6 · Futuro próximo","7 · Tu posición","8 · Entorno","9 · Esperanzas y temores","10 · Resultado"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function imageUrl(file){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)}
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function draw(){
-const positions=document.getElementById("tarotMethod").value==="nine"?nine:celtic;
-const shuffled=deck.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
-const selected=shuffled.slice(0,positions.length);
-const html=selected.map((card,i)=>{const reversed=Math.random()<0.5;return `<article class="tarot-card ${reversed?"reversed":""}"><span class="number">${positions[i]}</span><span class="symbol">${icon(card)}</span><strong>${card}</strong><small>${reversed?"Invertida":"Derecha"}</small></article>`}).join("");
-document.getElementById("tarotResult").innerHTML=positions===nine?`<div class="tarot-grid">${html}</div>`:`<div class="celtic-grid">${html}</div>`;
+ const celtic=document.getElementById("tarotMethod").value==="celtic",positions=celtic?posCeltic:posNine;
+ const chosen=shuffle(deck).slice(0,positions.length).map(card=>({...card,isReversed:Math.random()<.5}));
+ const cards=chosen.map((c,i)=>`<article class="tarot-card ${c.isReversed?"reversed":""}"><span class="number">${positions[i]}</span><img loading="lazy" src="${imageUrl(c.file)}" alt="Ilustración Rider-Waite-Smith: ${esc(c.name)}" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(c.file)}'"><strong>${esc(c.name)}</strong><small>${c.isReversed?"Invertida":"Al derecho"}</small><p class="meaning">${esc(c.isReversed?c.reversed:c.upright)}</p></article>`).join("");
+ const readings=celtic?[
+ ["Lectura de las posiciones",chosen.map((c,i)=>`<h4>${positions[i]} — ${esc(c.name)}</h4><p>${esc(c.isReversed?c.reversed:c.upright)}</p>`).join("")],
+ ["Integración de la Cruz Celta",`<p>La situación se comprende mirando el cruce entre lo que hoy está activo y aquello que funciona como desafío. La base y el pasado reciente muestran de dónde viene este proceso; el objetivo y el futuro próximo señalan hacia dónde se orienta.</p><p>Las posiciones personales, el entorno y las esperanzas o temores completan el cuadro. El resultado no es una sentencia: muestra una tendencia posible si las energías actuales continúan desarrollándose.</p><p>${chosen.slice(0,3).map(c=>esc(c.name)).join(", ")} ponen el foco en el núcleo del asunto; ${chosen.slice(7).map(c=>esc(c.name)).join(", ")} ayudan a observar cómo se relacionan el contexto, las expectativas y el desenlace.</p>`]
+ ]:[
+ ["Pasado",chosen.slice(0,3).map((c,i)=>`<p>${esc(c.name)}: ${esc(c.isReversed?c.reversed:c.upright)}</p>`).join("")],
+ ["Presente",chosen.slice(3,6).map(c=>`<p>${esc(c.name)}: ${esc(c.isReversed?c.reversed:c.upright)}</p>`).join("")],
+ ["Futuro",chosen.slice(6,9).map(c=>`<p>${esc(c.name)}: ${esc(c.isReversed?c.reversed:c.upright)}</p>`).join("")],
+ ["Lectura global",`<p>La historia que forman estas nueve cartas va desde las experiencias que dejaron una marca, atraviesa el punto en el que hoy se concentra la energía y se proyecta hacia las posibilidades que empiezan a tomar forma.</p><p>El pasado aporta contexto, no condena. El presente muestra qué necesita atención y el futuro señala un camino potencial, que también depende de las decisiones y movimientos que hagas.</p><p>El hilo que une esta tirada está en observar cómo dialogan ${chosen[0].name}, ${chosen[4].name} y ${chosen[8].name}: allí aparece una síntesis del recorrido entre origen, centro y proyección.</p>`]
+ ];
+ document.getElementById("tarotResult").innerHTML=`<div class="${celtic?"celtic-grid":"tarot-grid"}">${cards}</div><div class="reading"><h3>Interpretación de la tirada</h3>${readings.map(([h,b])=>`<section style="padding:12px 0"><h4>${h}</h4>${b}</section>`).join("")}</div>`;
 }
 document.getElementById("drawTarot").addEventListener("click",draw);
 document.getElementById("clearTarot").addEventListener("click",()=>document.getElementById("tarotResult").replaceChildren());
 })();
-</script>
-</body></html>
+</script></body></html>
