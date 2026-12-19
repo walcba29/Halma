@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#343A38">
+<title>HALMA</title>
+
+<style>
+:root {
+  --sage: #A6B5A1;
+  --mineral: #718477;
+  --graphite: #343A38;
+  --ivory: #F5F2EC;
+  --mist: #E4EAE4;
+  --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--ivory);
+  color: var(--graphite);
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #343A3815;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 39px;
+  letter-spacing: 3px;
+  font-weight: normal;
+}
+
+.signature {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  margin-left: 9px;
+  color: var(--mineral);
+}
+
+nav { display: flex; gap: 24px; }
+
+nav a {
+  text-decoration: none;
+  color: var(--graphite);
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 490px;
+  padding: 85px 8%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 20%, #A6B5A180, transparent 40%),
+    radial-gradient(ellipse at 15% 90%, #71847740, transparent 45%),
+    linear-gradient(125deg, #F5F2EC, #E4EAE4);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  right: -100px;
+  bottom: -210px;
+  border-radius: 50%;
+  border: 1px solid #71847745;
+  box-shadow: 0 0 0 35px #7184770c,
+              0 0 0 75px #7184770a;
+}
+
+.hero-content {
+  max-width: 620px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--mineral);
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 66px);
+  font-weight: normal;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 480px;
+  color: #606A64;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 25px;
+  background: var(--graphite);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+section { padding: 75px 8%; }
+
+.section-title {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: #778079;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.daily {
+  background:
+    radial-gradient(ellipse at 90% 0%, #A6B5A155, transparent 45%),
+    linear-gradient(135deg, #E4EAE4, #F5F2EC);
+  border-radius: 22px;
+  padding: 42px;
+  max-width: 850px;
+}
+
+.daily-label {
+  color: var(--mineral);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.daily blockquote {
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+.daily p {
+  font-size: 14px;
+  color: #68736C;
+  line-height: 1.8;
+}
+
+.disciplines {
+  background: #fff;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.card {
+  background: var(--ivory);
+  padding: 27px 23px;
+  border-radius: 15px;
+  min-height: 145px;
+  border: 1px solid #71847720;
+  transition: transform .25s, background .25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: var(--mist);
+}
+
+.card h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 12px;
+  color: #778079;
+  line-height: 1.7;
+}
+
+.consult {
+  background:
+    radial-gradient(ellipse at 80% 30%, #71847780, transparent 50%),
+    var(--graphite);
+  color: white;
+  text-align: center;
+}
+
+.consult p {
+  max-width: 520px;
+  margin: 15px auto;
+  color: #D1D9D1;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.consult .button {
+  background: var(--sage);
+  color: var(--graphite);
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 11px;
+  color: #879087;
+  background: var(--ivory);
+}
+
+@media(max-width:650px) {
+  header { padding: 18px 5%; }
+  .logo { font-size: 31px; }
+  nav { gap: 12px; }
+  nav a { font-size: 11px; }
+  .hero { padding: 75px 7%; min-height: 430px; }
+  section { padding: 55px 7%; }
+  .daily { padding: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <span class="logo">HALMA</span>
+    <span class="signature">Wal</span>
+  </div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#explorar">Explorar</a>
+    <a href="#consultas">Consultas</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="eyebrow">Un espacio para vos</div>
+      <h1>Hay momentos en los que necesitamos volver a encontrarnos.</h1>
+      <p>
+        Un lugar para explorar, descubrir y comprender
+        distintos aspectos de tu camino personal.
+        Tomate un momento. Este espacio es tuyo.
+      </p>
+      <a class="button" href="#explorar">Conocé HALMA</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="daily">
+      <div class="daily-label">Una pausa para vos · Hoy</div>
+      <blockquote>
+        "A veces, detenerte es la mejor manera de descubrir hacia dónde querés ir."
+      </blockquote>
+      <p>
+        No necesitás tener todas las respuestas.
+        Hay procesos que necesitan tiempo, silencio
+        y la posibilidad de mirarte de otra manera.
+      </p>
+    </div>
+  </section>
+
+  <section class="disciplines" id="explorar">
+    <h2 class="section-title">Explorá tu mundo interior</h2>
+    <p class="section-subtitle">
+      Diferentes caminos para conocerte y descubrir
+      nuevas perspectivas.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Astrología</h3>
+        <p>Descubrí tu carta natal y explorá tu mapa personal.</p>
+      </div>
+      <div class="card">
+        <h3>Tarot</h3>
+        <p>Lecturas para reflexionar sobre tus preguntas y procesos.</p>
+      </div>
+      <div class="card">
+        <h3>Numerología</h3>
+        <p>El lenguaje simbólico de los números en tu camino.</p>
+      </div>
+      <div class="card">
+        <h3>Cábala</h3>
+        <p>Un acercamiento al conocimiento y al desarrollo del alma.</p>
+      </div>
+      <div class="card">
+        <h3>Bienestar espiritual</h3>
+        <p>Reflexiones y recursos para conectar con vos mismo.</p>
+      </div>
+      <div class="card">
+        <h3>Aprendé</h3>
+        <p>Conocimientos, lecturas y contenidos para explorar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="consult" id="consultas">
+    <h2 class="section-title">Un espacio para conversar</h2>
+    <p>
+      Si necesitás una lectura, un informe personalizado
+      o simplemente querés contarme qué estás buscando,
+      podés comunicarte conmigo.
+    </p>
+    <a class="button" href="mailto:consultas@halma.com">
+      Consultá con Wal
+    </a>
+  </section>
+</main>
+
+<footer>
+  HALMA · Wal
+</footer>
+
+</body>
+</html>
